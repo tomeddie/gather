@@ -64,6 +64,12 @@ en:
               fee_type: "Fee Type"
               threshold: "Threshold"
               amount: "Amount"
+    placeholders:
+      community:
+        settings:
+          billing:
+            payment_methods:
+              paypal_me: "https://paypal.me/yourname"
     link_texts:
       community:
         settings:
