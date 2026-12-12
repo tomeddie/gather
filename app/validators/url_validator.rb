@@ -5,7 +5,7 @@ class UrlValidator < ActiveModel::EachValidator
   def validate_each(object, attribute, value)
     uri = URI.parse(value)
     add_error(object, attribute, "has no domain") if uri.host.nil?
-    if options[:host] && uri.host != options[:host]
+    if options[:host] && !options[:host].casecmp?(uri.host.to_s)
       add_error(object, attribute, "must include '#{options[:host]}'")
     end
   rescue URI::InvalidURIError

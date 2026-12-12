@@ -216,6 +216,24 @@ describe "custom field validation" do
         end
       end
 
+      context "with host in different case" do
+        let(:instance_data) { {alpha: "https://PayPal.me/foo"} }
+
+        it "should not set error" do
+          expect(instance).to be_valid
+        end
+      end
+
+      context "with no scheme" do
+        let(:instance_data) { {} }
+
+        it "should not set error after update" do
+          instance.update(alpha: "PayPal.me/foo")
+          expect(instance).to be_valid
+          expect(instance.alpha).to eq("https://PayPal.me/foo")
+        end
+      end
+
       context "with incorrect host" do
         let(:instance_data) { {alpha: "https://junk.com/foo/bar"} }
 

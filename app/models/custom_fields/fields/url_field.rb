@@ -8,7 +8,9 @@ module CustomFields
       end
 
       def normalize(value)
-        value&.strip.presence
+        value = value&.strip.presence
+        return if value.nil?
+        value.match?(%r{\A[a-z][a-z0-9+.-]*://}i) ? value : "https://#{value}"
       end
 
       protected

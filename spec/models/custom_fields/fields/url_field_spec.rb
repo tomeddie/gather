@@ -10,10 +10,18 @@ describe CustomFields::Fields::UrlField do
       expect(field.normalize("  https://junk.com ")).to eq("https://junk.com")
     end
 
-    it "should leave other stuff alone" do
-      # Invalid email should be caught by validation
+    it "should return nil for blank values" do
       expect(field.normalize(nil)).to be_nil
-      expect(field.normalize("pants")).to eq("pants")
+      expect(field.normalize("  ")).to be_nil
+    end
+
+    it "should add https:// when there is no scheme" do
+      expect(field.normalize("PayPal.me/foo")).to eq("https://PayPal.me/foo")
+    end
+
+    it "should leave an existing scheme alone" do
+      expect(field.normalize("http://junk.com")).to eq("http://junk.com")
+      expect(field.normalize("HTTPS://junk.com")).to eq("HTTPS://junk.com")
     end
   end
 
